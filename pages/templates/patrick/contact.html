@@ -1,0 +1,54 @@
+{% comment %} {% extends 'patrick/base.html' %}
+
+{% block title %}Contact Details{% endblock %}  
+
+{% block content %}
+<h1>My Contact Details Include</h1>
+<p>Phone Number: {{ phone }}</p>
+<p>Email Address: {{ email }}</p>
+<p>Physical Location: {{ location }}</p>
+<p>Feel free to reach out</p>
+<p><a href="/">Back to Home</a></p>
+{% endblock %} {% endcomment %}
+------------------------------------------------------------
+{% load static %} 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us - Day 5</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <h2>Contact Form - Day 5 Task</h2>
+
+    {% if success %}
+        <div class="success">
+            Thanks {{ name }}! We received your message. Check terminal.
+        </div>
+    {% endif %}
+
+    <!-- method="POST" is important -->
+    <form method="POST">
+         {% csrf_token %} {% comment %}used to secure the form {% endcomment %}
+        
+        <label>Your Name:</label>
+        <input type="text" name="name" required placeholder="Enter name">
+         <label>Your Gender:</label>
+        <input type="radio" id="male" name="gender" value="Male">
+        <label>Male</label>
+        <input type="radio" id="female" name="gender" value="Female">
+        <label>Female</label><br>
+        <label>Your Email:</label>
+        <input type="email" name="email" required placeholder="Enter email">
+
+        <label>Message:</label>
+        <textarea name="message" required rows="5" placeholder="Your message"></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <p><small>Open terminal to see printed data after submit</small></p>
+
+</body>
+</html>

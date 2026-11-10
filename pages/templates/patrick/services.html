@@ -1,0 +1,33 @@
+{% extends 'patrick/base.html' %}
+
+{% block title %}My Services{% endblock %}  
+
+{% block content %}
+<h1>My Course:{{ career }}</h1>
+<h1>About My Career:{{ history }}</h1>
+
+<h2>My Services Include:</h2>
+<ul>
+    <li>Website Development</li>
+    <li>Database Administration</li>
+    <li>System Analysis</li>
+</ul>
+<p><a href="/">Back to Home</a></p>
+{% endblock %}
+
+
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head><title>My Store</title></head>
+<body>
+    <h1>About Products </h1>
+    <p>In my Store, I offer the following products:</p>
+    <ol>
+  <li>Computers</li>
+  <li>Mouse</li>
+  <li>Printers</li>
+</ol>
+    <a href="/"><button type="button">Go Back</button></a> 
+</body>
+</html> {% endcomment %}

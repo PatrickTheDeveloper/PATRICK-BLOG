@@ -1,0 +1,21 @@
+{% extends 'patrickblog/base.html' %}
+
+{% block title %}{{ post.title }} - My Blog{% endblock %}
+
+{% block content %}
+<a href="{% url 'home' %}">← Back to Home</a>
+
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+<small>Posted on: {{ post.created_at }}</small>
+<br>
+<p>Post ID: {{ post.id }}</p>
+{% endblock %}
+
+{% comment %} <a href="{% url 'home' %}"><button>← Back to Home</button></a>
+
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+<small>Posted on: {{ post.created_at }}</small>
+<br><br>
+<p>Post ID: {{ post.id }}</p> {% endcomment %}

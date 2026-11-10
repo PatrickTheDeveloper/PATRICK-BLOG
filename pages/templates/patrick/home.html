@@ -1,0 +1,26 @@
+{% extends 'patrick/base.html' %}  
+{% block title %}Home Page - My Site{% endblock %} 
+
+{% block content %}
+<h1>Welcome {{ name }}!</h1>
+<p>Today is Day 4. You are now a Django developer.</p>
+<p>You live in {{ city }} and you are {{ age }} years old.</p>
+
+<h3>My Skills:</h3>
+<ul>
+    <li>HTML</li>
+    <li>Python</li>
+    <li>Django - Day 4!</li>
+</ul>
+{% endblock %}
+
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head><title>Home</title></head>
+<body>
+    <h1>About Patrick </h1>
+    <p>My name is Patrick and I am learning Django.</p>
+    <a href="/about/"><button type="button">About US</a> 
+</body>
+</html> {% endcomment %}

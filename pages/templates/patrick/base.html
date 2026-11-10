@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Website{% endblock %}</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 20px; background: #6981ec; }
+        nav { background: green; color: blue; padding: 15px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { background: gray; padding: 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <!-- THIS NAV WILL SHOW ON ALL PAGES -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/services/">Services</a>
+    </nav>
+
+    <div class="container">
+        <!-- THIS IS THE HOLE - CHILDREN WILL FILL IT -->
+         
+        {% block content %}
+        <!-- Empty for now -->
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>© 2026 - Built by Patrick with Django</p>
+    </footer>
+</body>
+</html>

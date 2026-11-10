@@ -1,0 +1,21 @@
+{% extends 'patrick/base.html' %}
+
+{% block title %}About Me{% endblock %}  
+
+{% block content %}
+<h1>About {{ name }}</h1>
+<p>{{ bio }}</p>
+<p><a href="/">Back to Home</a></p>
+{% endblock %}
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>About Page</title>
+</head>
+<body>
+    <h1>Hello bro, this is my first REAL Django page!</h1>
+    <p><i>This is clean code, not dirty HttpResponse.</i></p>
+    <a href="/store/"><button type="button">My Store</a> 
+</body>
+</html> {% endcomment %}
