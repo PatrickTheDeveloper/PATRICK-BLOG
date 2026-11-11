@@ -3,7 +3,7 @@
 {% block title %}{{ post.title }} - My Blog{% endblock %}
 
 {% block content %}
-<a href="{% url 'home' %}">← Back to Home</a>
+<a href="{% url 'home' %}"><button>← Back to Home</button></a>
 
 <h1>{{ post.title }}</h1>
 <p>{{ post.content }}</p>
