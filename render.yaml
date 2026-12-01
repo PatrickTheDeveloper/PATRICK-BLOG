@@ -1,0 +1,19 @@
+services:
+    - type: web
+    name: django-blog
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn your_project.wsgi:application"
+    envVars:
+            - key: SECRET_KEY
+        generateValue: true  # Render will create a new random secret for you
+            - key: DEBUG
+        value: False         # Exam mode ON
+            - key: DATABASE_URL
+        fromDatabase:
+          name: django-blog-db
+          property: connectionString
+
+databases:
+    - name: django-blog-db
+    plan: free

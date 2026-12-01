@@ -2,22 +2,76 @@
 <html>
 <head>
     <title>{% block title %}My Blog{% endblock %}</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+    
+  <style>
+        body { font-family: Arial; margin: 0; padding: 0; background: #72c979; }
+        nav { background: green; color: yellow; padding: 30px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { background: white; padding: 20px; margin-top: 20px; }
+        footer { background: violet; color: black; text-align: center; padding: 50px; margin: 0; }
+    </style>
+
+</head>
+
+<h1>My Blog</h1>
+<a href="{% url 'post_list' %}">All Posts</a> |
+<a href="{% url 'my_posts' %}">My Posts</a> |
+<a href="{% url 'create_post' %}">Create</a> |
+{% if user.is_authenticated %}
+  Hi, {{ user.username }} |
+  {% comment %} <form method="post" action="{% url 'logout' %}" style="display:inline;"> {% endcomment %}
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+  </form>
+{% else %}
+  <a href="{% url 'login' %}">Login</a> |
+  <a href="{% url 'signup' %}">Signup</a>
+{% endif %}
+<hr>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="background: lightgreen; padding: 10px;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+{% block content %}
+{% endblock %}
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Blog{% endblock %}</title>
+    
+  <style>
+        body { font-family: Arial; margin: 0; padding: 0; background: #6981ec; }
+        nav { background: green; color: yellow; padding: 30px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { background: white; padding: 20px; margin-top: 20px; }
+        footer { background: violet; color: black; text-align: center; padding: 50px; margin: 0; }
+    </style>
+
 </head>
 <body>
     <nav>
-        <a href="{% url 'home' %}">My Blog</a>
-        <a href="/admin/">Admin</a>
+        <a href="{% url 'home' %}">Home</a> |
+
+        {% if user.is_authenticated %}
+            <span>Hello, {{ user.username }}!</span> |
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a> |
+            <a href="{% url 'signup' %}">Signup</a>
+        {% endif %}
     </nav>
+    <hr>
 
-    <div class="container">
-        {% block content %}
-        {% endblock %}
-    </div>
-
+    {% block content %}
+    {% endblock %}
+    <hr>
     <footer>
-    <p>&copy; 2026 Patrick the Developer. All Rights preserved</p>
+        <p>© 2026 - Built by Patrick with Django</p>
     </footer>
+    
 </body>
-</html>
+</html> {% endcomment %}

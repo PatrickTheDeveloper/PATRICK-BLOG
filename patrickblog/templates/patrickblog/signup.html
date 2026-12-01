@@ -1,0 +1,30 @@
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>Signup - Create Account</h2>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Signup</button>
+</form>
+<p>Already have account? <a href="{% url 'login' %}">Login</a></p>
+{% endblock %}
+
+{% comment %} {% extends 'patrickblog/base.html' %}
+
+{% block title %}Signup - My Blog{% endblock %}
+
+{% block content %}
+<div class="container">
+<h1>Signup</h1>
+<p>Create your account</p>
+
+    <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Signup</button>
+    </form>
+
+<p>Already have account? <a href="{% url 'login' %}">Login here</a></p>
+</div>
+{% endblock %}
+ {% endcomment %}

@@ -1,0 +1,40 @@
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>Delete?</h2>
+<p>Are you sure you want to delete "{{ post.title }}"?</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'my_posts' %}">Cancel</a>
+</form>
+{% endblock %}
+
+{% comment %} {% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>Delete?</h2>
+<p>Are you sure you want to delete "{{ post.title }}"?</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'my_posts' %}">Cancel</a>
+</form>
+{% endblock %} {% endcomment %}
+
+{% comment %} {% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>Delete?</h2>
+<p>Are you sure you want to delete "{{ post.title }}"?</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'my_posts' %}">Cancel</a>
+</form>
+{% endblock %} {% endcomment %}
+
+{% comment %} <h1>Delete?</h1>
+<p>Are you sure you want to delete "{{ post.title }}"?</p>
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'my_posts' %}">Cancel</a>
+</form> {% endcomment %}

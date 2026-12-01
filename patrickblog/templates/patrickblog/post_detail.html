@@ -1,0 +1,35 @@
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>{{ post.title }}</h2>
+<p>By {{ post.author }} | {{ post.category }} | {{ post.created_at }}</p>
+{% if post.image %}
+  <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:100%; max-width:600px;">
+{% endif %}
+<p>{{ post.content }}</p>
+<hr>
+<h3>Comments ({{ comments.count }})</h3>
+
+{% if user.is_authenticated %}
+  <form method="POST">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button type="submit">Post Comment</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}">Login</a> to comment.</p>
+{% endif %}
+
+{% for comment in comments %}
+  <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+    <strong>{{ comment.author.username }}</strong> - {{ comment.created_at }}
+    <p>{{ comment.content }}</p>
+    {% if user == comment.author %}
+      <a href="{% url 'comment_delete' comment.pk %}">Delete</a>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>No comments yet. Be the first!</p>
+{% endfor %}
+<a href="{% url 'update_post' post.pk %}">Edit</a>
+<a href="{% url 'delete_post' post.pk %}">Delete</a>
+{% endblock %}

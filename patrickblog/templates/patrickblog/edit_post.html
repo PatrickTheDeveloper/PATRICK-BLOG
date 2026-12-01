@@ -1,0 +1,16 @@
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>Edit: {{ post.title }}</h2>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save Changes</button>
+</form>
+{% endblock %}
+
+{% comment %} <h1>Edit: {{ post.title }}</h1>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save Changes</button>
+</form> {% endcomment %}

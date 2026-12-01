@@ -1,0 +1,65 @@
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>My Posts</h2>
+<form method="GET">
+  <input type="text" name="q" placeholder="Search my posts..." value="{{ query }}">
+  <button type="submit">Search</button>
+  {% if query %}<a href="{% url 'my_posts' %}">Clear</a>{% endif %}
+</form>
+
+{% if is_paginated %}
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">Previous</a>
+  {% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Next</a>
+  {% endif %}
+{% endif %}
+
+{% for post in posts %}
+  {% if post.image %}
+    <img src="{{ post.image.url }}" style="width:100%; max-width:300px;">
+  {% endif %}
+  <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+  <p>{{ post.category }} | {{ post.created_at }}</p>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  <a href="{% url 'update_post' post.pk %}">Edit</a>
+  <a href="{% url 'delete_post' post.pk %}">Delete</a>
+  <hr>
+{% empty %}
+  <p>You have no posts yet.</p>
+{% endfor %}
+{% endblock %}
+
+{% comment %} {% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>My Posts</h2>
+<p>Logged in as: {{ request.user.username }}</p>
+<a href="{% url 'create_post' %}">Create New Post</a>
+<hr>
+{% for post in posts %}
+  <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  <p>Category: {{ post.category }} | {{ post.created_at }}</p>
+  <a href="{% url 'edit_post' post.pk %}">Edit</a> |
+  <a href="{% url 'delete_post' post.pk %}">Delete</a>
+  <hr>
+{% empty %}
+  <p>You have no posts yet. Create one!</p>
+{% endfor %}
+{% endblock %} {% endcomment %}
+
+{% comment %} <h1>My Posts</h1>
+<p>Logged in as: {{ request.user.username }}</p>
+<a href="{% url 'create_post' %}">Create New Post</a>
+<hr>
+{% for post in posts %}
+  <h3>{{ post.title }} - by {{ post.author.username }}</h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  <a href="{% url 'edit_post' post.pk %}">Edit</a> |
+  <a href="{% url 'delete_post' post.pk %}">Delete</a>
+  <hr>
+{% empty %}
+  <p>You have no posts yet. Create one!</p>
+{% endfor %} {% endcomment %}

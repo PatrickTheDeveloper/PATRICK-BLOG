@@ -1,0 +1,25 @@
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>All Posts - Public</h2>
+{% for post in posts %}
+  <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a> - by {{ post.author.username }}</h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  <p>Category: {{ post.category }} | {{ post.created_at }}</p>
+  {% if post.author == request.user %}
+    <a href="{% url 'edit_post' post.pk %}">Edit (Mine)</a>
+  {% endif %}
+  <hr>
+{% empty %}
+  <p>No posts yet. Be the first to create!</p>
+{% endfor %}
+{% endblock %}
+
+{% comment %} <h1>All Posts - Public</h1>
+{% for post in posts %}
+  <h3>{{ post.title }} - by {{ post.author.username }}</h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  {% if post.author == request.user %}
+    <a href="{% url 'edit_post' post.pk %}">Edit (Mine)</a>
+  {% endif %}
+  <hr>
+{% endfor %} {% endcomment %}
