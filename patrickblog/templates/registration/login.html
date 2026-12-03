@@ -1,10 +1,21 @@
-<h1>Login</h1>
+{% extends 'patrickblog/base.html' %}
+{% block content %}
+<h2>Login</h2>
 <form method="POST">
   {% csrf_token %}
   {{ form.as_p }}
   <button type="submit">Login</button>
 </form>
-<p>Don't have account? <a href="{% url 'signup' %}">Signup</a></p>
+<p>No account? <a href="{% url 'signup' %}">Sign Up</a></p>
+{% endblock %}
+
+{% comment %} <h1>Login</h1>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Login</button>
+</form>
+<p>Don't have account? <a href="{% url 'signup' %}">Signup</a></p> {% endcomment %}
 
 {% comment %} <h1>Login</h1>
 <form method="POST">
